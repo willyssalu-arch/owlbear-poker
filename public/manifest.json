@@ -1,0 +1,16 @@
+{
+  "name": "扑克牌",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "author": "willyssalu-arch",
+  "homepage_url": "https://github.com/willyssalu-arch/owlbear-poker",
+  "icon": "/owlbear-poker/icon.svg",
+  "description": "全房间共用一副 54 张扑克牌，GM 与玩家各自抽牌，抽到的牌显示在各自的栏目下",
+  "action": {
+    "title": "扑克牌",
+    "icon": "/owlbear-poker/icon.svg",
+    "popover": "/owlbear-poker/",
+    "height": 640,
+    "width": 420
+  }
+}

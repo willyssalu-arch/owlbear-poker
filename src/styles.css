@@ -1,0 +1,287 @@
+:root {
+  /* 默认值；在 Owlbear Rodeo 里会被 PluginGate 用主题色覆盖 */
+  --text: rgba(255, 255, 255, 0.92);
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-disabled: rgba(255, 255, 255, 0.4);
+  --primary: #bb99ff;
+  --primary-contrast: #1e2231;
+  --surface: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.16);
+  --danger: #e5484d;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --surface: rgba(0, 0, 0, 0.05);
+  --border: rgba(0, 0, 0, 0.16);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  /* 透出 Owlbear Rodeo 弹窗自身的底色 */
+  background: transparent;
+  color: var(--text);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.notice {
+  margin: 0;
+  padding: 24px 16px;
+  color: #444;
+  background: #fff;
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 12px;
+}
+
+.top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.deck-count {
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.deck-count strong {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.panel {
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.draw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.draw input {
+  width: 72px;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.gm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.gm .hint {
+  margin-top: 8px;
+}
+
+button {
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+
+button:disabled {
+  color: var(--text-disabled);
+  cursor: default;
+}
+
+button.primary:not(:disabled) {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-contrast);
+}
+
+button.danger:not(:disabled) {
+  border-color: var(--danger);
+  background: var(--danger);
+  color: #fff;
+}
+
+.columns {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.column {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.column-offline {
+  opacity: 0.6;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.column-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.column-name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  flex: none;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.badge-gm {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.column-count {
+  flex: none;
+  margin-left: auto;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.column-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.column-empty {
+  margin: 6px 0 0;
+  color: var(--text-disabled);
+  font-size: 12px;
+}
+
+/* 牌面在深浅主题下都保持白底 */
+.card {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 42px;
+  height: 58px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 6px;
+  background: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1;
+}
+
+button.card:hover:not(:disabled) {
+  background: #f1f1f4;
+}
+
+.card-black {
+  color: #1c1c22;
+}
+
+.card-red {
+  color: #cc2233;
+}
+
+.card-rank {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.card-suit {
+  font-size: 18px;
+}
+
+.card-joker .card-rank {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+.card-joker .card-suit {
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.card-selected {
+  outline: 3px solid var(--primary);
+  outline-offset: 1px;
+  transform: translateY(-3px);
+}
